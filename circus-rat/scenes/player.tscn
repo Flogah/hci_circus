@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cdp2p3ck8d80v" path="res://assets/textures/rat/SweatyRight.png" id="5_d2wvv"]
 [ext_resource type="Script" uid="uid://w8v0v76wc4r2" path="res://addons/godOSC/scripts/OSCServer.gd" id="6_tuyoq"]
 [ext_resource type="Texture2D" uid="uid://omh71l688j1l" path="res://assets/textures/rat/SweatDrop.png" id="7_3v2ag"]
+[ext_resource type="Script" uid="uid://cb24l3mk7p3kk" path="res://scenes/player_ball.gd" id="8_d2wvv"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ifpyu"]
 animations = [{
@@ -118,7 +119,7 @@ draw_pass_1 = SubResource("PlaneMesh_ckr0i")
 [node name="Ball" type="RigidBody3D" parent="." unique_id=969521298]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 collision_layer = 2
-gravity_scale = 0.1
+script = ExtResource("8_d2wvv")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ball" unique_id=1858313528]
 mesh = SubResource("SphereMesh_ifpyu")

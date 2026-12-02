@@ -1,8 +1,8 @@
 extends Node3D
 
 @export var debug:bool = false
-@export var acceleration:float = 2.0
-@export var breaking: float = 2.0
+@export var acceleration:float = 15.0
+@export var breaking: float = 15.0
 @export var max_speed:float = 5.0
 @export var input_manager: InputManager
 
