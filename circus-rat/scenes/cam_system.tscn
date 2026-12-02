@@ -8,7 +8,7 @@ script = ExtResource("1_588b5")
 
 [node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=63601677]
 unique_name_in_owner = true
-spring_length = 10.0
+spring_length = 2.0
 
 [node name="TargetPosition" type="Node3D" parent="SpringArm3D" unique_id=1006490662]
 unique_name_in_owner = true

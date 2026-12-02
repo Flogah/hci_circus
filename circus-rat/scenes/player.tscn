@@ -46,19 +46,35 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="Curve" id="Curve_y4r1p"]
+_data = [Vector2(0, 0.63681585), 0.0, 0.0, 0, 0, Vector2(0.06923077, 0.8308457), 2.85338, 2.85338, 0, 0, Vector2(0.17948717, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_y4r1p"]
+curve = SubResource("Curve_y4r1p")
+
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ifpyu"]
+particle_flag_align_y = true
+emission_shape = 1
+emission_sphere_radius = 1.0
 direction = Vector3(0, 1, 0)
-initial_velocity_min = 5.0
-initial_velocity_max = 8.0
-scale_min = 0.29999998
-scale_max = 1.1
+initial_velocity_min = 3.0
+initial_velocity_max = 5.0
+scale_min = 0.39999998
+scale_max = 0.59999996
+scale_curve = SubResource("CurveTexture_y4r1p")
+collision_mode = 1
+collision_friction = 1.0
+collision_bounce = 0.3
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_563wa"]
 transparency = 2
 alpha_scissor_threshold = 0.5
 alpha_antialiasing_mode = 0
+cull_mode = 2
 shading_mode = 0
 albedo_texture = ExtResource("7_3v2ag")
+uv1_scale = Vector3(1, -1, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ckr0i"]
 material = SubResource("StandardMaterial3D_563wa")
@@ -86,10 +102,14 @@ sprite_frames = SubResource("SpriteFrames_ifpyu")
 animation = &"sweaty_idle"
 
 [node name="CamSystem" parent="Rat" unique_id=1524334975 instance=ExtResource("3_qlg0r")]
-transform = Transform3D(3.333333, 0, 0, 0, 2.6284945, 2.0499089, 0, -2.0499089, 2.6284945, 0, 0, 0)
+transform = Transform3D(3.3333316, 0, 0, 0, 3.301297, 0.46102566, 0, -0.46102566, 3.301297, 0, 1.9981356, 0)
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="Rat" unique_id=1530073475]
-transform = Transform3D(0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, 0, 1.4992299, 0)
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 0, 1.1751075, 0)
+emitting = false
+amount = 100
+lifetime = 4.0
+visibility_aabb = AABB(-10, -10, -10, 20, 20, 20)
 transform_align = 1
 transform_align_channel_filter = 1
 process_material = SubResource("ParticleProcessMaterial_ifpyu")
@@ -98,12 +118,16 @@ draw_pass_1 = SubResource("PlaneMesh_ckr0i")
 [node name="Ball" type="RigidBody3D" parent="." unique_id=969521298]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 collision_layer = 2
+gravity_scale = 0.1
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ball" unique_id=1858313528]
 mesh = SubResource("SphereMesh_ifpyu")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ball" unique_id=856811526]
 shape = SubResource("SphereShape3D_ifpyu")
+
+[node name="GPUParticlesCollisionSphere3D" type="GPUParticlesCollisionSphere3D" parent="Ball" unique_id=771930909]
+radius = 0.5
 
 [node name="InputManager" type="Node" parent="." unique_id=1519919217 node_paths=PackedStringArray("osc_server")]
 script = ExtResource("4_dqkch")
